@@ -1,7 +1,9 @@
 #include <stdio.h>
 #define MAX 3
+
 int queue[MAX];
 int front = -1, rear = -1;
+
 void addJob()
 {
     int job;
@@ -18,6 +20,7 @@ void addJob()
     queue[rear] = job;
     printf("Print job added successfully.\n");
 }
+
 void processJob()
 {
     if (front == -1 || front > rear)
@@ -30,6 +33,7 @@ void processJob()
     if (front > rear)
         front = rear = -1;
 }
+
 void countJobs()
 {
     if (front == -1)
@@ -37,6 +41,7 @@ void countJobs()
     else
         printf("Number of waiting jobs: %d\n", rear - front + 1);
 }
+
 void displayJobs()
 {
     int i;
@@ -50,6 +55,7 @@ void displayJobs()
         printf("%d ", queue[i]);
     printf("\n");
 }
+
 int main()
 {
     int choice;
@@ -63,6 +69,7 @@ int main()
         printf("5. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
+
         switch (choice)
         {
         case 1: addJob(); break;

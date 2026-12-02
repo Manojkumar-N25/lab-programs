@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 struct student
 {
     char usn[20];
@@ -9,8 +10,10 @@ struct student
     char dept[20];
     struct student *next;
 };
+
 typedef struct student NODE;
 NODE *first = NULL;
+
 NODE *getnode()
 {
     NODE *new = (NODE *)malloc(sizeof(NODE));
@@ -30,6 +33,7 @@ NODE *getnode()
     new->next = NULL;
     return new;
 }
+
 void insert_end()
 {
     NODE *new = getnode();
@@ -44,6 +48,7 @@ void insert_end()
         temp = temp->next;
     temp->next = new;
 }
+
 void create()
 {
     int n, i;
@@ -55,6 +60,7 @@ void create()
         insert_end();
     }
 }
+
 void display()
 {
     NODE *temp = first;
@@ -70,6 +76,7 @@ void display()
         temp = temp->next;
     }
 }
+
 void display_sem()
 {
     NODE *temp = first;
@@ -88,6 +95,7 @@ void display_sem()
     if (found == 0)
         printf("No students found in this semester\n");
 }
+
 void insert_after()
 {
     NODE *temp = first;
@@ -108,6 +116,7 @@ void insert_after()
     temp->next = new;
     printf("Student inserted successfully\n");
 }
+
 void delete_student()
 {
     NODE *temp = first;
@@ -132,6 +141,7 @@ void delete_student()
     free(temp);
     printf("Student deleted successfully\n");
 }
+
 int main()
 {
     int choice;
@@ -146,6 +156,7 @@ int main()
         printf("6. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
+
         switch (choice)
         {
         case 1: create(); break;

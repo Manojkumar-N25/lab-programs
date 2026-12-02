@@ -2,17 +2,21 @@
 #include <string.h>
 #include <ctype.h>
 #define MAX 100
+
 char stack[MAX];
 int top = -1;
+
 void push(char ch)
 {
     if (top < MAX - 1)
         stack[++top] = ch;
 }
+
 char pop()
 {
     return stack[top--];
 }
+
 int precedence(char op)
 {
     if (op == '^') return 3;
@@ -20,24 +24,29 @@ int precedence(char op)
     if (op == '+' || op == '-') return 1;
     return 0;
 }
+
 int isoperator(char ch)
 {
     return ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '%' || ch == '^';
 }
+
 int ismatching(char open, char close)
 {
     return (open == '(' && close == ')') ||
            (open == '{' && close == '}') ||
            (open == '[' && close == ']');
 }
+
 int convert(char infix[], char postfix[])
 {
     int i = 0, j = 0;
     int expectoperand = 1;
     top = -1;
+
     while (infix[i] != '\0')
     {
         char ch = infix[i];
+
         if (isalnum((unsigned char)ch))
         {
             if (!expectoperand)
@@ -48,6 +57,7 @@ int convert(char infix[], char postfix[])
             expectoperand = 0;
             continue;
         }
+
         if (ch == '(' || ch == '{' || ch == '[')
         {
             if (!expectoperand)
@@ -90,8 +100,10 @@ int convert(char infix[], char postfix[])
         }
         i++;
     }
+
     if (expectoperand)
         return 0;
+
     while (top != -1)
     {
         if (stack[top] == '(' || stack[top] == '{' || stack[top] == '[')
@@ -102,6 +114,7 @@ int convert(char infix[], char postfix[])
     postfix[j] = '\0';
     return 1;
 }
+
 int main()
 {
     char infix[MAX], postfix[2 * MAX];
@@ -109,6 +122,7 @@ int main()
     printf("Enter an infix expression: ");
     fgets(infix, MAX, stdin);
     infix[strcspn(infix, "\n")] = '\0';
+
     if (convert(infix, postfix))
     {
         printf("Valid expression\n");
