@@ -1,8 +1,0 @@
-mkdir my-project
-cd my-project
-git init
-echo "Hello Git" > first.txt
-git status
-git add first.txt
-git commit -m "Add initial content to first.txt file"
-git log --oneline
