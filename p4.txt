@@ -1,8 +1,0 @@
-cd ~/Desktop
-git clone https://github.com/Manojkumar-N25/Manoj-Kumar-N
-ls
-cd git-clone-lab
-ls
-git status
-git remote -v
-git log --oneline
