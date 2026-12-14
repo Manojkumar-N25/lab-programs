@@ -1,0 +1,8 @@
+
+mkdir exp10
+cd exp10
+git init
+echo "hello" > 10.txt
+git add 10.txt
+git commit -m "Initial commit"
+git log --author="manu" --since="2026-01-01" --until="2026-12-31"
