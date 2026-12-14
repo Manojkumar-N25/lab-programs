@@ -1,0 +1,16 @@
+import java.util.Scanner;
+enum Department
+{
+CSE,ISE,ECE,MECH;
+}
+class DepartmentExample
+{
+public static void main(String[] args)
+{
+Scanner sc=new Scanner(System.in);
+System.out.println("Enter department name:");
+String dept=sc.nextLine();
+Department d=Department.valueOf(dept);
+System.out.println("Selected dept:"+d);
+}
+}
