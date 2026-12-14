@@ -1,0 +1,19 @@
+import java.util.Scanner;
+class marks
+{
+public static void main(String[] args)
+{
+Scanner sc=new Scanner(System.in);
+System.out.println("Enter marks of 3 subjects:");
+String s1=sc.nextLine();
+String s2=sc.nextLine();
+String s3=sc.nextLine();
+Integer m1=Integer.valueOf(s1);
+Integer m2=Integer.valueOf(s2);
+Integer m3=Integer.valueOf(s3);
+Integer total=m1+m2+m3;
+double average=total/3.0;
+System.out.println("Total:"+total);
+System.out.println("Average:"+average);
+}
+}
