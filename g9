@@ -9,3 +9,6 @@ echo "Learning Git commands" >> student.txt
 git add student.txt
 git commit -m "Add Git learning content"
 git log --oneline
+git show COMMITID
+git show --no-patch
+git log -1 
