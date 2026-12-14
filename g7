@@ -1,0 +1,10 @@
+mkdir exp7
+cd exp7
+git init
+echo "Hello Git" > hello.txt
+git add hello.txt
+git commit -m "Initial commit"
+git log --oneline
+git tag v1.0
+git tag
+git show v1.0
